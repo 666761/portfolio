@@ -2,26 +2,30 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UVG-Agent · 短视频剪辑智能体 · 舒依玲</title><link rel="stylesheet" href="uvg.css"><script defer src="agent.js"></script><style>
 .uvstats{display:grid;grid-template-columns:repeat(3,1fr);background:#153a36;color:#fff;border-radius:13px;margin:25px 0;padding:23px 8px;gap:15px}.uvstats>div{padding:0 16px}.uvstats b{display:block;color:#c6f58c;font-size:32px;line-height:1.5}.uvstats small{color:#dbe7df}.uvpanel{margin:25px 0;border:1px solid var(--line);padding:clamp(13px,3vw,32px);background:#fff;border-radius:15px}.uvpanel h3{margin:0}.uvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 15px}.uvtabs button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;cursor:pointer;border:1px solid #cbd4ca;background:#fff;color:#153a36}.uvtabs button[aria-pressed=true]{color:#fff;background:#153a36}.checks{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;table-layout:fixed;font-size:15px}.checks td,.checks th{padding:8px;text-align:center;border-bottom:1px solid #dfe6df;line-height:1.4}.checks thead{background:#eff4e9}.checks small{display:block;color:var(--sub)}.checks td:nth-child(3){background:#eff9e3}.uvset a,#review a{color:#245c4b}.uvset h4{margin:14px 0}.rline{display:grid;grid-template-columns:5em auto 5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}.rr{border-radius:10px;background:#e3ebdf;height:10px;overflow:hidden}.rr i{display:block;height:100%;background:#32846b}.rline b{text-align:right}.uvset p,.uvpanel p{line-height:1.8}#review h3{margin-top:20px}
 @media(max-width:680px){.uvstats{grid-template-columns:1fr;padding:15px;gap:12px}.uvstats>div{display:grid;padding:0;grid-template-columns:1fr auto;align-items:center}.uvstats small{grid-column:1/-1}.uvstats b{font-size:23px}.checks{font-size:12px}.checks td,.checks th{padding:6px 1px}.uvtabs button{padding:8px;font-size:13px}}
+
+.comparegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:21px 0 17px}
+.comparegrid .card{min-width:0;border-radius:12px}.comparegrid h3{font-size:21px}.meter{display:grid;grid-template-columns:7.3em minmax(30px,1fr) 4.1em;gap:9px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0}.meter span:last-child{text-align:right;font-weight:700}.bar{display:block;border-radius:3px;background:#eaf0eb;height:13px;overflow:hidden}.bar i{display:block;height:100%;background:#84ad9f}.peak i{background:#156453}.peak{color:#155340;font-weight:bold}.comparegrid .outcome{color:#155340;font-size:23px;font-weight:bold;margin:16px 0 8px;line-height:1.4}.comparegrid .note{margin:7px 0}.comparegrid .card p:last-child{margin:0}.comparegrid .card details{margin:14px 0}.jump{gap:10px 20px}.pathway{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600;color:#205343;padding:15px 0}.pathway a{font-size:15px}
+@media(max-width:790px){.comparegrid{grid-template-columns:1fr}.meter{font-size:13px;gap:6px}.comparegrid .card{padding:16px}.comparegrid h3{font-size:19px}.comparegrid .outcome{font-size:21px}}
 </style><meta name="referrer" content="no-referrer"></head>
 <body><div class="wrap"><header class="top"><a href="index.html" class="brand">← 舒依玲</a><nav><a href="#build">我的职责</a><a href="#review">数据复盘</a><a href="#cases">换镜案例</a></nav></header>
 <main>
 <div class="casehead agenthead" id="demo">
   <div><p class="eyebrow">UVG-Agent　/　2026.11 至今　·　迭代中</p>
     <h1>短视频剪辑智能体</h1>
-    <p class="deck">旁白在讲装柜，搜到的却是拆柜。怎样让 Agent 看懂动作，还能知道什么时候该交给剪辑师？我参与设计选镜框架，负责训练反馈和效果验收。</p>
-    <p class="meta">舒依玲　/　Agent 框架设计 · 偏好训练 · 盲审评估</p>
+    <p class="deck">旁白讲的是装柜，检索结果里却混着拆柜和开抽屉。为了让剪辑师少翻原片，我参与设计从找片到出稿的流程，为偏好训练整理人工换镜反馈，再通过盲审判断哪些镜头需要人来把关。</p>
+    <p class="meta">舒依玲　/　Agent 框架设计 · 偏好训练 · 盲审评估</p><div class="pathway"><a href="#timing">选镜与复核省时 10.8% ↓</a><a href="#chengdu">成都两条起量案例 ↓</a></div>
   </div>
   <figure class="player"><div class="plabels"><span>左 · 参考预设</span><span>右 · 换镜版</span></div><video controls playsinline muted preload="metadata" poster="poster.jpg" aria-label="参考预设和换镜版的无声实拍对比"><source src="compare.mp4" type="video/mp4"></video><figcaption>预设 346 · 无声实拍对照 · 5.5 秒节选</figcaption></figure>
 </div>
-<nav class="jump" aria-label="项目内容"><a href="#build">搭建过程</a><a href="#review">训练与验收</a><a href="#published">发布反馈</a><a href="#ranking">早期重排</a><a href="#search">素材检索</a><a href="#cases">换镜案例</a><a href="#eval">早期评估</a><a href="#timing">计时对照</a></nav>
+<nav class="jump" aria-label="项目内容"><a href="#build">框架设计</a><a href="#review">训练与验收</a><a href="#timing">剪辑计时</a><a href="#chengdu">成都起量</a><a href="#published">成片发布</a><a href="#next">批量计划</a><a href="#ranking">早期重排</a><a href="#search">素材检索</a><a href="#cases">换镜案例</a><a href="#eval">早期评估</a></nav>
 <section class="block" id="build">
   <p class="eyebrow">01　/　产品设计</p>
   <h2>从一句旁白到可编辑的剪映草稿</h2>
-  <p class="intro">我和团队希望让 Agent 结合上下文理解旁白，自主选镜。当前由人先明确画面任务，Agent 给候选镜头排序，剪辑师保留最后的取舍权。</p>
+  <p class="intro">以前，剪辑师要打开多条原片、拖动进度条找动作，再从空白时间轴排镜。我把需求拆成四步，让系统先给出候选和可编辑草稿，把动作是否准确、镜头能否衔接留给剪辑师判断。</p>
   <ol class="flow">
     <li><small>01　我定义任务</small><h3>拆解旁白</h3><p>「72 小时」先给施工动作，「焕然一新」再揭晓完工厨房。为相邻两镜分别设定验收条件。</p></li>
     <li><small>02　我参与搭建</small><h3>找到候选</h3><p>与团队搭建图文检索工作台，让剪辑师能用动作描述或参考图找素材，定位到原片的具体时段。</p></li>
-    <li><small>03　我参与训练</small><h3>标注偏好</h3><p>记录原选和替换理由，先用 28 对换镜样本试验排序。随后将动作、空间和画面质量拆开判断。</p></li>
+    <li><small>03　我参与训练</small><h3>标注偏好</h3><p>我记录原选、替换理由和三档标注。团队按同一镜头用途构造偏好对，用这些数据训练本地排序器。</p></li>
     <li><small>04　我负责评估</small><h3>决定何时复核</h3><p>独立盲审后检查漏选和误推，对动作证据不足的片段保留人工复核。成片意见与单镜标签分开记录。</p></li>
   </ol>
   <p class="note">页首视频保留了两版的切点。可以先看抹刀何时接触施工面，再看完工卫浴何时出现。该节选来自另一组演示，未计入下方盲审。</p>
@@ -49,10 +53,44 @@
 <h3>最新进展 · 12 月 19 日</h3>
 <p><b>从模型到交付。</b> V5.7 用于新片段复核，V5.8 仍是候选方案。12 月 19 日两批共 8 条试剪、125 镜待审。实际流程调用 V0 排序，按预选清单定片。100 个镜位的候选同分，96 个全为零，下一步单独核查模型首选能否改变最终定片。</p>
 <p><b>动作实验。</b> V5.9.6 用 SAM 2 追踪柜体。按原片留出时，两种方法均答对 46/58。小组留出从 4/9 提到 5/9，但缺少拆除负例，暂时只用作辅助判断。</p>
-<p><b>检索规模。</b> 团队登记的原片从 10,194 条增加到 18,194 条，新增素材分步建立视觉索引和生成描述。可检索数量单独核验。</p>
+<p><b>检索规模。</b> 团队用 PostgreSQL 保存原片、向量和时间码的映射。共登记 18,194 条原片。12 月 19 日 13:40 核验时，新增的 8,000 条中有 7,047 条已建 Marengo 视觉索引，4,952 条已生成 Pegasus 描述。两项有重叠。</p>
+</section>
+<section class="block" id="timing">
+  <p class="eyebrow">03　/　剪辑师用时</p><h2>两轮选镜与复核合计省了 45.87 秒（10.8%）</h2><p><strong>手动 424.99 秒，AI 初稿加人工修改 379.12 秒。</strong> 复测增加了练习并调整了操作顺序，首轮与复测结果相反。</p>
+  <p class="intro">我用同一组 3 条文案做了两轮单人测试。每条分别测试从空白时间轴手动选镜和从 UVG v0 初稿开始复核和换镜。两种做法使用同一个操作界面和 24 个实拍片段，交付四个镜头，总时长约 4.8 秒。</p>
+  <p>计时从打开任务到播放检查并提交。记录总耗时、操作中换镜次数，以及辅助轮最终更换的初稿镜头数。计时只覆盖固定素材池内的选镜与复核，全库检索、配音、导出和后续返工没有单独计时。</p>
+  <!-- TIMING_RESULTS_START -->
+  <div class="comparegrid"><article class="card"><h3>首轮 · AI 辅助多用 79.13 秒</h3><div class="meter"><span>手动选镜</span><span class="bar" aria-hidden="true"><i style="width:69.55%"></i></span><span>187.79</span></div><div class="meter peak"><span>AI 加人工</span><span class="bar" aria-hidden="true"><i style="width:98.86%"></i></span><span>266.92</span></div><p class="note">单位为秒 · 辅助组耗时增加 42.1%</p><p>操作中手动组换镜 1 次，辅助组换镜 7 次。最终换掉 6/12 个初稿镜头。</p></article><article class="card"><h3>复测 · AI 辅助少用 125.00 秒</h3><div class="meter"><span>手动选镜</span><span class="bar" aria-hidden="true"><i style="width:87.85%"></i></span><span>237.20</span></div><div class="meter peak"><span>AI 加人工</span><span class="bar" aria-hidden="true"><i style="width:41.56%"></i></span><span>112.20</span></div><p class="note">单位为秒 · 辅助组耗时减少 52.7%</p><p>操作中手动组换镜 1 次，辅助组换镜 5 次。最终换掉 5/12 个初稿镜头。</p></article></div><p><strong>首轮为什么更慢？</strong>　文案 B 的四个初稿镜头最终全部替换，辅助组花了 181.48 秒，手动只用了 60.74 秒。这个案例让我建议增加一个选项，初稿方向错时，剪辑师可以直接清空候选重新选镜。</p><details><summary style="cursor:pointer;margin:18px 0;font-weight:650">展开逐条文案用时与换镜数</summary><table class="scoretable">
+    <caption>同一文案与方式的两轮结果</caption>
+    <thead><tr><th scope="col">文案</th><th scope="col">方式</th><th scope="col">第一轮</th><th scope="col">第二轮</th></tr></thead>
+    <tbody>
+    <tr><td>A</td><th scope="row">手动</th><td>76.20 秒<br><small>换镜 0 次</small></td><td>78.52 秒<br><small>换镜 1 次</small></td></tr>
+<tr><td>A</td><th scope="row">AI 辅助</th><td>29.19 秒<br><small>换镜 0 次</small><br><small>换掉初稿 0/4 镜</small></td><td>33.54 秒<br><small>换镜 1 次</small><br><small>换掉初稿 1/4 镜</small></td></tr>
+<tr><td>B</td><th scope="row">手动</th><td>60.74 秒<br><small>换镜 0 次</small></td><td>110.86 秒<br><small>换镜 0 次</small></td></tr>
+<tr><td>B</td><th scope="row">AI 辅助</th><td>181.48 秒<br><small>换镜 5 次</small><br><small>换掉初稿 4/4 镜</small></td><td>40.43 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td></tr>
+<tr><td>C</td><th scope="row">手动</th><td>50.85 秒<br><small>换镜 1 次</small></td><td>47.82 秒<br><small>换镜 0 次</small></td></tr>
+<tr><td>C</td><th scope="row">AI 辅助</th><td>56.25 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td><td>38.23 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td></tr>
+    </tbody>
+  </table></details>
+  <p class="note">换镜次数记录每次操作。最终换掉初稿只数提交时与初稿不同的位置。两轮都由同一位操作者完成并自检，AI 辅助耗时包含本地排序。第二轮提供不计时练习，正式计时对调了每条文案的手动与辅助顺序。两轮共用文案和素材，操作熟悉度与顺序都可能影响耗时。</p>
+  <p>两轮共 24 个初稿镜头，最终换掉 11 个。首轮用时更长、复测用时更短，现有样本不足以判断完整剪辑流程能稳定节省多少时间。</p><a download href="uvg-timing.csv">下载两轮计时明细 CSV</a>
+  <!-- TIMING_RESULTS_END -->
+</section>
+<section class="block" id="chengdu">
+<p class="eyebrow">04　/　成都双账号 · 2026.12.16 复盘</p>
+<h2>两个账号同日出现峰值，哪种开场值得再试？</h2>
+<p class="intro">我按发布日期整理了成都两个视频号的 15 条记录。12 月 10 日前，两个账号在这批样本里的单条播放中位数都不到 500 次。当天两条视频各自超过此前中位数的两倍，后续 3 条都回落了。</p>
+<div class="comparegrid"><article class="card"><p class="eyebrow">成都 A　/　7 条发布记录</p><h3>施工近景开场，先展示做法</h3>
+<div class="meter"><span>前 3 条中位数</span><span class="bar" aria-hidden="true"><i style="width:37.81%"></i></span><span>397</span></div><div class="meter peak"><span>12 月 10 日</span><span class="bar" aria-hidden="true"><i style="width:76.67%"></i></span><span>805</span></div><div class="meter"><span>后 3 条中位数</span><span class="bar" aria-hidden="true"><i style="width:41.71%"></i></span><span>438</span></div>
+<p class="outcome">当条播放为此前的 2.03 倍</p><p class="note">相对该账号此前样本中位数 · 11 次互动（1.37%）</p><p>开头直接给抹刀贴墙铺料的近景，再接覆砖和完工卧室。当天有 1 次转发。另一条卫生间改造片播放只有 470 次，却有 4 次转发。</p></article><article class="card"><p class="eyebrow">成都 B　/　8 条发布记录</p><h3>住户故事开场，先交代难题</h3>
+<div class="meter"><span>前 4 条中位数</span><span class="bar" aria-hidden="true"><i style="width:40.71%"></i></span><span>427.5</span></div><div class="meter peak"><span>12 月 10 日</span><span class="bar" aria-hidden="true"><i style="width:96.00%"></i></span><span>1,008</span></div><div class="meter"><span>后 3 条中位数</span><span class="bar" aria-hidden="true"><i style="width:46.95%"></i></span><span>493</span></div>
+<p class="outcome">当条播放为此前的 2.36 倍</p><p class="note">相对该账号此前样本中位数 · 38 次互动（3.77%）</p><p>用一位 65 岁住户的改造难题引入，再展示预算和入户保护。当天收获 38 次互动，后续 3 条合计 13 次，单条表现没有延续。</p></article></div>
+<p class="note">图中单位为播放次数，两组使用同一刻度。互动按爱心、评论、转发和拇指次数相加，互动率为互动次数除以播放量。15 条记录中有 9 条按账号、日期和封面匹配到成片，另 6 条仅有后台数据。</p>
+<p><strong>我建议怎样复测</strong>　让两个账号轮换测试施工近景和住户故事，尽量保持选题、时段与片长接近。分别在发布后 24 和 72 小时记录自然播放、前 3 秒留存和千次播放转发数，投放无法拆分的作品单列。</p>
+<p class="note">这次对照能帮助挑选下轮要试的开场。两条峰值同日出现，投放及分发情况不详，统计时长也不同。缺少逐条模型版本与统一的上线前基线，无法据此认定 Agent 造成了流量增长。成都数据与下方 9 条人机协作成片分开统计。</p>
 </section>
 <section class="block" id="published">
-<p class="eyebrow">发布反馈　/　微信视频号　·　2026.12.05 – 12.16</p>
+<p class="eyebrow">05　/　微信视频号　·　2026.12.05 – 12.16</p>
 <h2>从 AI 底稿到发布成片，剪辑师改了什么？</h2>
 <p class="intro">我把两个账号的 AI 预览、人工修改后的成片和发布数据逐条对齐，先看哪些镜头被保留或重排，再看观众对整条视频的反馈。</p>
 <div class="uvstats">
@@ -74,8 +112,13 @@
 <p class="note"><strong>下一步验证</strong>　计划在同一账号、相近选题和发布时间下，只调整展示成品的时机，分别记录发布后 24 小时和 72 小时的千次播放转发数。</p>
 </section>
 
+<section class="block" id="next">
+<p class="eyebrow">06　/　下一步</p><h2>从批量出稿到批量交付，还差哪些验证？</h2>
+<p><strong>先看审片负担。</strong> 8 条试剪已生成 125 个镜头，尚待人工验收。我计划把预选、模型首选和最终采用分开记录，先排查候选同分的镜位。下一批计划覆盖 5 个账号、24 条任务，比较每条合格成片的人工分钟数、首审通过率和返工时间。</p>
+<p><strong>再验证动作识别。</strong> 计划试用 Meta 的 V-JEPA 2 提取连续画面的运动特征，用相同的测试原片对比当前排序器和 SAM 2 方案，优先检查把拆除误推为安装的次数，同时记录安装召回率和处理耗时。该方案仍在规划，尚无实测收益。</p>
+</section>
 <section class="block" id="early-review">
-  <p class="eyebrow">03　/　早期盲审　·　2026.12.14</p>
+  <p class="eyebrow">附录 A　/　早期盲审　·　2026.12.14</p>
   <h2>回看前两轮的 121 条评价，分歧出在哪？</h2>
   <p class="intro">我先独立标注「值得选」「待核」「必须退回」，再对照当轮模型的判断。三档完全相同记为一致，双方都选待核也计入。两轮使用不同样本和模型，不能直接用比例差推算提升幅度。</p>
   <div class="panel">
@@ -86,7 +129,7 @@
   <a download href="uvg-blind-review.csv">下载前两轮 121 条盲审对照 CSV ↓</a>
 </section>
 <section class="block" id="ranking">
-  <p class="eyebrow">04　/　早期重排　·　2026.12.14</p>
+  <p class="eyebrow">附录 B　/　早期重排　·　2026.12.14</p>
   <h2>把合适的镜头排到前面，能帮剪辑师少翻几条吗？</h2>
   <p class="intro">团队用首轮 85 条人工评价训练本地排序模型，再对第二轮的 36 条候选分组重排。每组取前 5 名，我认可了其中的 12 条。下方编号与第二轮盲审表一一对应，颜色表示我的评价。</p>
   <div class="panel rankpanel">
@@ -110,28 +153,7 @@
 <section class="block" id="cases"><h2>三次具体的换镜决定</h2><p class="intro">以下案例来自另一批人工改片记录。每张卡都能用编号在复测数据里找到。「命中」表示排序器把人工采用的镜头排在原剪镜头之前。</p><div class="cards"><article class="card"><small>R03 · 复测命中</small><h3>让观众看清材料怎么覆盖旧表面</h3><dl><dt>旁白大意</dt><dd>微陶泥覆盖</dd><dt>原剪镜头</dt><dd>工作人员蹲在入口处处理地面。</dd><dt>人工改后</dt><dd>切到手与抹刀的近景，湿料边缘清晰可见。</dd></dl><details><summary>为什么换镜</summary><p>从人物在做什么，收紧到材料如何被推开。</p></details></article><article class="card"><small>R05 · 复测未命中</small><h3>把完工画面留给结果</h3><dl><dt>旁白大意</dt><dd>72 小时，厨房焕然一新</dd><dt>原剪镜头</dt><dd>人物指向已经完工的厨房。</dd><dt>人工改后</dt><dd>讲时长时先放抹刀施工，讲到焕然一新再切到完工厨房。</dd></dl><details><summary>为什么换镜</summary><p>施工和结果各有一个落点。单看关键词，模型容易过早选中完工镜头。</p></details></article><article class="card"><small>R01 · 复测命中</small><h3>用人物动作收住片尾</h3><dl><dt>旁白大意</dt><dd>以后用得上</dd><dt>原剪镜头</dt><dd>片尾展示完工卫生间的台盆和淋浴区。</dd><dt>人工改后</dt><dd>保留上一镜的人物交流，下一镜接人物从后备箱抱出材料。</dd></dl><details><summary>为什么换镜</summary><p>人物继续做事，能接住上一句对观众说的话。</p></details></article></div></section>
 <section class="block" id="eval"><h2>早期验证 · 两个候选镜头怎么选？</h2><p class="intro">从 102 条反馈中筛出 30 处明确换片，复核后留下 28 对。用配对逻辑回归学习编辑偏好，并和只看旁白、画面描述语义相似度的方法比较。</p>
 <table class="scoretable"><thead><tr><th>评估方式</th><th>偏好排序器</th><th>纯语义基线</th></tr></thead><tbody><tr><td>按项目留出</td><td>21/28</td><td>20/28</td></tr><tr><td>按城市留出</td><td>22/28</td><td>20/28</td></tr><tr><td>后续改片复测</td><td>6/9</td><td>6/9</td></tr></tbody></table><p>前两行复用同一批 28 对样本，分别按项目、城市轮流留出测试。后续 9 处改片复测中，两种方法均命中 6 处。当前结果只衡量给定两个候选时的选择，对新文案的整体选片质量还需继续验证。</p><div class="downloads"><a download href="evaluation.csv">下载逐对评估 CSV</a><a download href="shot-cases.csv">下载换镜案例 CSV</a></div></section>
-<section class="block" id="timing">
-  <h2>手动选镜与 AI 初稿的计时对照</h2>
-  <p class="intro">我用同一组 3 条文案做了两轮单人测试。每条分别测试从空白时间轴手动选镜和从 UVG v0 初稿开始复核和换镜。两种做法使用同一个操作界面和 24 个实拍片段，交付四个镜头，总时长约 4.8 秒。</p>
-  <p>计时从打开任务到播放检查并提交。记录总耗时、操作中换镜次数，以及辅助轮最终更换的初稿镜头数。本轮只测固定素材池内的选镜与复核。</p>
-  <!-- TIMING_RESULTS_START -->
-  <div class="cards timing-cards"><article class="card"><h3>第一轮</h3><p><strong>手动 187.8 秒 · AI 辅助 266.9 秒</strong></p><p>AI 辅助多用 79.1 秒。手动换镜 1 次，辅助换镜 7 次。最终换掉 6/12 个初稿镜头。</p></article><article class="card"><h3>第二轮</h3><p><strong>手动 237.2 秒 · AI 辅助 112.2 秒</strong></p><p>AI 辅助少用 125.0 秒。手动换镜 1 次，辅助换镜 5 次。最终换掉 5/12 个初稿镜头。</p></article></div>
-  <table class="scoretable">
-    <caption>同一文案与方式的两轮结果</caption>
-    <thead><tr><th scope="col">文案</th><th scope="col">方式</th><th scope="col">第一轮</th><th scope="col">第二轮</th></tr></thead>
-    <tbody>
-    <tr><td>A</td><th scope="row">手动</th><td>76.20 秒<br><small>换镜 0 次</small></td><td>78.52 秒<br><small>换镜 1 次</small></td></tr>
-<tr><td>A</td><th scope="row">AI 辅助</th><td>29.19 秒<br><small>换镜 0 次</small><br><small>换掉初稿 0/4 镜</small></td><td>33.54 秒<br><small>换镜 1 次</small><br><small>换掉初稿 1/4 镜</small></td></tr>
-<tr><td>B</td><th scope="row">手动</th><td>60.74 秒<br><small>换镜 0 次</small></td><td>110.86 秒<br><small>换镜 0 次</small></td></tr>
-<tr><td>B</td><th scope="row">AI 辅助</th><td>181.48 秒<br><small>换镜 5 次</small><br><small>换掉初稿 4/4 镜</small></td><td>40.43 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td></tr>
-<tr><td>C</td><th scope="row">手动</th><td>50.85 秒<br><small>换镜 1 次</small></td><td>47.82 秒<br><small>换镜 0 次</small></td></tr>
-<tr><td>C</td><th scope="row">AI 辅助</th><td>56.25 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td><td>38.23 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td></tr>
-    </tbody>
-  </table>
-  <p class="note">换镜次数记录每次操作。最终换掉初稿只数提交时与初稿不同的位置。两轮都由同一位操作者完成并自检，AI 辅助耗时包含本地排序。第二轮提供不计时练习，正式计时对调了每条文案的手动与辅助顺序。两轮共用文案和素材，操作熟悉度与顺序都可能影响耗时。</p>
-  <p>两轮共 24 个初稿镜头，最终换掉 11 个。首轮用时更长、复测用时更短，现有样本不足以判断完整剪辑流程能稳定节省多少时间。</p><a download href="uvg-timing.csv">下载两轮计时明细 CSV</a>
-  <!-- TIMING_RESULTS_END -->
-</section></main><footer><span>舒依玲 · UVG-Agent</span><a href="#demo">回到项目开头 ↑</a></footer></div><script>
+</main><footer><span>舒依玲 · UVG-Agent</span><a href="#demo">回到项目开头 ↑</a></footer></div><script>
 const tabs=document.querySelector('.uvtabs');
 const panels=document.querySelectorAll('.uvset');
 function switchReport(i){
