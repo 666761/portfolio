@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UVG-Agent · 短视频剪辑智能体 · 舒依玲</title><link rel="stylesheet" href="uvg.css"><script defer src="agent.js"></script><style>
+.uvstats{display:grid;grid-template-columns:repeat(3,1fr);background:#153a36;color:#fff;border-radius:13px;margin:25px 0;padding:23px 8px;gap:15px}.uvstats>div{padding:0 16px}.uvstats b{display:block;color:#c6f58c;font-size:32px;line-height:1.5}.uvstats small{color:#dbe7df}.uvpanel{margin:25px 0;border:1px solid var(--line);padding:clamp(13px,3vw,32px);background:#fff;border-radius:15px}.uvpanel h3{margin:0}.uvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 15px}.uvtabs button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;cursor:pointer;border:1px solid #cbd4ca;background:#fff;color:#153a36}.uvtabs button[aria-pressed=true]{color:#fff;background:#153a36}.checks{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;table-layout:fixed;font-size:15px}.checks td,.checks th{padding:8px;text-align:center;border-bottom:1px solid #dfe6df;line-height:1.4}.checks thead{background:#eff4e9}.checks small{display:block;color:var(--sub)}.checks td:nth-child(3){background:#eff9e3}.uvset a,#review a{color:#245c4b}.uvset h4{margin:14px 0}.rline{display:grid;grid-template-columns:5em auto 5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}.rr{border-radius:10px;background:#e3ebdf;height:10px;overflow:hidden}.rr i{display:block;height:100%;background:#32846b}.rline b{text-align:right}.uvset p,.uvpanel p{line-height:1.8}#review h3{margin-top:20px}
+@media(max-width:680px){.uvstats{grid-template-columns:1fr;padding:15px;gap:12px}.uvstats>div{display:grid;padding:0;grid-template-columns:1fr auto;align-items:center}.uvstats small{grid-column:1/-1}.uvstats b{font-size:23px}.checks{font-size:12px}.checks td,.checks th{padding:6px 1px}.uvtabs button{padding:8px;font-size:13px}}
+</style><meta name="referrer" content="no-referrer"></head>
+<body><div class="wrap"><header class="top"><a href="index.html" class="brand">← 舒依玲</a><nav><a href="#build">我的职责</a><a href="#review">数据复盘</a><a href="#cases">换镜案例</a></nav></header>
+<main>
+<div class="casehead agenthead" id="demo">
+  <div><p class="eyebrow">UVG-Agent　/　2026.11 至今　·　迭代中</p>
+    <h1>短视频剪辑智能体</h1>
+    <p class="deck">旁白在讲装柜，搜到的却是拆柜。怎样让 Agent 看懂动作，还能知道什么时候该交给剪辑师？我参与设计选镜框架，负责训练反馈和效果验收。</p>
+    <p class="meta">舒依玲　/　Agent 框架设计 · 偏好训练 · 盲审评估</p>
+  </div>
+  <figure class="player"><div class="plabels"><span>左 · 参考预设</span><span>右 · 换镜版</span></div><video controls playsinline muted preload="metadata" poster="poster.jpg" aria-label="参考预设和换镜版的无声实拍对比"><source src="compare.mp4" type="video/mp4"></video><figcaption>预设 346 · 无声实拍对照 · 5.5 秒节选</figcaption></figure>
+</div>
+<nav class="jump" aria-label="项目内容"><a href="#build">搭建过程</a><a href="#review">训练与验收</a><a href="#ranking">早期重排</a><a href="#search">素材检索</a><a href="#cases">换镜案例</a><a href="#eval">早期评估</a><a href="#timing">计时对照</a></nav>
+<section class="block" id="build">
+  <p class="eyebrow">01　/　产品设计</p>
+  <h2>从一句旁白到可编辑的剪映草稿</h2>
+  <p class="intro">我和团队希望让 Agent 结合上下文理解旁白，自主选镜。当前由人先明确画面任务，Agent 给候选镜头排序，剪辑师保留最后的取舍权。</p>
+  <ol class="flow">
+    <li><small>01　我定义任务</small><h3>拆解旁白</h3><p>「72 小时」先给施工动作，「焕然一新」再揭晓完工厨房。为相邻两镜分别设定验收条件。</p></li>
+    <li><small>02　我参与搭建</small><h3>找到候选</h3><p>与团队搭建图文检索工作台，让剪辑师能用动作描述或参考图找素材，定位到原片的具体时段。</p></li>
+    <li><small>03　我参与训练</small><h3>标注偏好</h3><p>记录原选和替换理由，先用 28 对换镜样本试验排序。随后将动作、空间和画面质量拆开判断。</p></li>
+    <li><small>04　我负责评估</small><h3>决定何时复核</h3><p>独立盲审后检查漏选和误推，对动作证据不足的片段保留人工复核。成片意见与单镜标签分开记录。</p></li>
+  </ol>
+  <p class="note">页首视频保留了两版的切点。可以先看抹刀何时接触施工面，再看完工卫浴何时出现。该节选来自另一组演示，未计入下方盲审。</p>
+</section>
+
+<section class="block" id="review">
+<p class="eyebrow">02　/　偏好训练与评估　·　2026.12.19</p>
+<h2>怎么教 Agent 分清安装、拆除和展示？</h2>
+<p class="intro">我把「画面好不好看」和「能不能说明这句旁白」分开评价。工人把柜体搬到安装位可以作为候选，打开成品抽屉只能证明使用效果，拆柜则必须退回。方向看不清时，我会把片段留给剪辑师复核。</p>
+<div class="uvstats"><div><span>人工评价 · 8 轮</span><b>961 条</b><small>309 值得选 · 234 待核 · 418 退回</small></div><div><span>V5.7 训练反馈</span><b>686 条</b><small>前六轮及补样，覆盖 667 条原片</small></div><div><span>第八轮独立盲审</span><b>6 个版本</b><small>同一批 150 条，先锁定预测再盲审</small></div></div>
+<h3>把剪辑经验变成训练样本</h3>
+<p>我保留模型原选和人工换镜，按三档标注选用意愿。团队用同一画面任务下不同档次的片段组成偏好对，训练本地排序器。验证时按原片分成五组，避免同一素材的不同片段同时进入训练和验证。</p>
+<p class="note">961 是八轮有效评价总数。686 是 V5.7 的训练口径，两者有重叠。<a download href="review-rounds.csv">下载八轮分布 ↓</a></p>
+<div class="uvpanel">
+<h3>为什么暂时不让 Agent 自动放行？</h3>
+<p>我用三个条件判断能否放行。三档一致率至少 85%，优质镜头召回率至少 80%，必须退回的镜头误推数为 0。</p>
+<div class="uvtabs" role="group" aria-label="选择评估样本" hidden><button aria-pressed="true">第八轮独立盲审</button><button aria-pressed="false">两轮历史回放</button></div>
+<article class="uvset"><h4>独立盲审 · 150 条</h4><table class="checks"><thead><tr><th>版本</th><th>三档一致</th><th>优质召回</th><th>退回<br>误推</th><th>待核被<br>推荐</th></tr></thead><tbody><tr><th scope="row">V4.1</th><td>80/150<small>53.3%</small></td><td>27/72<small>37.5%</small></td><td>0</td><td>9</td></tr><tr><th scope="row">V5.1</th><td>88/150<small>58.7%</small></td><td>36/72<small>50.0%</small></td><td>0</td><td>12</td></tr><tr><th scope="row">V5.2</th><td>76/150<small>50.7%</small></td><td>26/72<small>36.1%</small></td><td>0</td><td>10</td></tr><tr><th scope="row">V5.5</th><td>80/150<small>53.3%</small></td><td>25/72<small>34.7%</small></td><td>0</td><td>2</td></tr><tr><th scope="row">V5.6</th><td>91/150<small>60.7%</small></td><td>57/72<small>79.2%</small></td><td>1</td><td>17</td></tr><tr><th scope="row">V5.6.2</th><td>76/150<small>50.7%</small></td><td>28/72<small>38.9%</small></td><td>2</td><td>3</td></tr></tbody></table>
+<p><strong>六版都未同时达标。</strong> V5.6 找回了 57 条好片，也误推了 1 条应退回片段。V5.1 避免了这类误推，却漏掉一半好片。我保留了人工复核环节。</p><a href="blind-r8.csv" download>下载六版对照 ↓</a></article>
+<article class="uvset"><h4>开发回放 · 300 条，含第八轮</h4><table class="checks"><thead><tr><th>版本</th><th>三档一致</th><th>优质召回</th><th>退回<br>误推</th><th>待核被<br>推荐</th></tr></thead><tbody><tr><th scope="row">V5.6</th><td>190/300<small>63.3%</small></td><td>115/133<small>86.5%</small></td><td>3</td><td>45</td></tr><tr><th scope="row">V5.7</th><td>202/300<small>67.3%</small></td><td>117/133<small>88.0%</small></td><td>0</td><td>40</td></tr><tr><th scope="row">V5.8</th><td>214/300<small>71.3%</small></td><td>119/133<small>89.5%</small></td><td>0</td><td>34</td></tr></tbody></table>
+<p>V5.8 多找回 2 条好片，三档一致数比 V5.7 多 12 条。模型仍直接推荐了 34 条人工待核片段。这批样本已经用于调试，尚需新一轮独立盲审。</p>
+<h4>V5.8 各场景找回的优质片段</h4><div class="rline"><span>一体无缝</span><div class="rr"><i style="width:97.43589743589743%"></i></div><b>76 / 78</b></div><div class="rline"><span>入住场景</span><div class="rr"><i style="width:80.85106382978724%"></i></div><b>38 / 47</b></div><div class="rline"><span>厨房装柜</span><div class="rr"><i style="width:62.5%"></i></div><b>5 / 8</b></div><p>装柜只有 8 条正例。我建议补充真实安装全过程，并将开合、拆除与调试作为对照。</p><a href="replay-r7-r8.csv" download>下载历史回放 ↓</a></article>
+<p class="note">三档一致包含双方都选待核。优质召回表示人工选中的片段里，模型直接推荐了多少。最后两列分别统计人工要求退回或待核、模型却直接推荐的条数。</p></div>
+<div class="decision"><div><p class="eyebrow">试剪验收</p><h3>保留 13 镜结构，<br>替换其中 11 镜。</h3></div><div><p>第一版改变了原片结构。我将原文、切点和转场设为固定条件，再核对动作和景别。预设 314 的加强版获得整片认可，这只算一次整片反馈。</p></div></div>
+<h3>最新进展 · 12 月 19 日</h3>
+<p><b>从模型到交付。</b> V5.7 用于新片段复核，V5.8 仍是候选方案。12 月 19 日两批共 8 条试剪、125 镜待审。实际流程调用 V0 排序，按预选清单定片。100 个镜位的候选同分，96 个全为零，下一步单独核查模型首选能否改变最终定片。</p>
+<p><b>动作实验。</b> V5.9.6 用 SAM 2 追踪柜体。按原片留出时，两种方法均答对 46/58。小组留出从 4/9 提到 5/9，但缺少拆除负例，暂时只用作辅助判断。</p>
+<p><b>检索规模。</b> 团队登记的原片从 10,194 条增加到 18,194 条，新增素材分步建立视觉索引和生成描述。可检索数量单独核验。</p>
+</section>
+<section class="block" id="early-review">
+  <p class="eyebrow">03　/　早期盲审　·　2026.12.14</p>
+  <h2>回看前两轮的 121 条评价，分歧出在哪？</h2>
+  <p class="intro">我先独立标注「值得选」「待核」「必须退回」，再对照当轮模型的判断。三档完全相同记为一致，双方都选待核也计入。两轮使用不同样本和模型，不能直接用比例差推算提升幅度。</p>
+  <div class="panel">
+    <div class="tools"><strong>人机判断一致数</strong><div class="switch" data-mode="round" role="group" aria-label="选择盲审轮次" hidden><button data-value="1">首轮 · 85 条</button><button data-value="2">第二轮 · 36 条</button></div></div>
+    <article data-round="2"><div class="vizhead"><div><b>24 / 36</b> 条判断一致</div><span>第二轮 · 36 个新片段，每类各 12 条。</span></div><div class="vizbody"><div class="bars"><div><span>一体无缝</span><strong>10 / 12</strong></div><div class="rail"><i style="width:83.333%"></i></div><div><span>入住走动</span><strong>5 / 12</strong></div><div class="rail"><i style="width:41.667%"></i></div><div><span>厨房装柜</span><strong>9 / 12</strong></div><div class="rail"><i style="width:75.000%"></i></div></div><table class="matrix"><caption>各档判断交叉表（条）</caption><thead><tr><th scope="col">我 ↓　模型 →</th><th scope="col">值得选</th><th scope="col">待核</th><th scope="col">必须退回</th></tr></thead><tbody><tr><th scope="row">值得选</th><td class="match">8</td><td class="miss">7</td><td class="">1</td></tr><tr><th scope="row">待核</th><td class="">1</td><td class="match">6</td><td class="">1</td></tr><tr><th scope="row">必须退回</th><td class="">0</td><td class="">2</td><td class="match">10</td></tr></tbody></table></div><p class="finding">我选中了 16 条，模型直接推荐了其中 8 条。分歧主要出在「入住走动」上，我选中的 7 条里，有 6 条被模型归入待核。</p></article><article data-round="1"><div class="vizhead"><div><b>30 / 85</b> 条判断一致</div><span>首轮 · 90 个题位中有 85 条有效评价，5 条空缺已排除。</span></div><div class="vizbody"><div class="bars"><div><span>一体无缝</span><strong>18 / 27</strong></div><div class="rail"><i style="width:66.667%"></i></div><div><span>入住走动</span><strong>9 / 30</strong></div><div class="rail"><i style="width:30.000%"></i></div><div><span>厨房装柜</span><strong>3 / 28</strong></div><div class="rail"><i style="width:10.714%"></i></div></div><table class="matrix"><caption>各档判断交叉表（条）</caption><thead><tr><th scope="col">我 ↓　模型 →</th><th scope="col">值得选</th><th scope="col">待核</th><th scope="col">必须退回</th></tr></thead><tbody><tr><th scope="row">值得选</th><td class="match">16</td><td class="miss">22</td><td class="">0</td></tr><tr><th scope="row">待核</th><td class="">2</td><td class="match">10</td><td class="">14</td></tr><tr><th scope="row">必须退回</th><td class="">0</td><td class="">17</td><td class="match">4</td></tr></tbody></table></div><p class="finding">首轮厨房装柜的 28 条评价里，模型将 27 条留给人工判断。我把“安装”“拆除”“擦拭”分开看，检查工具是否真的在固定柜体。</p></article>
+  </div>
+  <p class="note">交叉表的行是人工评价，表头为当轮模型判断。首轮有 5 个题位未提交，已从统计中排除。</p>
+  <a download href="uvg-blind-review.csv">下载前两轮 121 条盲审对照 CSV ↓</a>
+</section>
+<section class="block" id="ranking">
+  <p class="eyebrow">04　/　早期重排　·　2026.12.14</p>
+  <h2>把合适的镜头排到前面，能帮剪辑师少翻几条吗？</h2>
+  <p class="intro">团队用首轮 85 条人工评价训练本地排序模型，再对第二轮的 36 条候选分组重排。每组取前 5 名，我认可了其中的 12 条。下方编号与第二轮盲审表一一对应，颜色表示我的评价。</p>
+  <div class="panel rankpanel">
+    <div class="tools"><strong aria-live="polite" id="total">每组前 5 名中有 12 / 15 条值得选</strong><div class="switch" data-mode="top" role="group" aria-label="每组展示数量" hidden><button data-value="3">前 3 名</button><button data-value="5">前 5 名</button><button data-value="12">全部</button></div></div>
+    <div class="rankgrid"><div><h3>一体无缝 <span>4/5</span></h3><ol><li class="vote0"><span>01</span> <b>Q36</b> <em>值得选</em></li><li class="vote0"><span>02</span> <b>Q20</b> <em>值得选</em></li><li class="vote0"><span>03</span> <b>Q14</b> <em>值得选</em></li><li class="vote0"><span>04</span> <b>Q18</b> <em>值得选</em></li><li class="vote2"><span>05</span> <b>Q01</b> <em>必须退回</em></li><li class="vote1"><span>06</span> <b>Q10</b> <em>待核</em></li><li class="vote0"><span>07</span> <b>Q21</b> <em>值得选</em></li><li class="vote2"><span>08</span> <b>Q30</b> <em>必须退回</em></li><li class="vote2"><span>09</span> <b>Q12</b> <em>必须退回</em></li><li class="vote2"><span>10</span> <b>Q15</b> <em>必须退回</em></li><li class="vote2"><span>11</span> <b>Q13</b> <em>必须退回</em></li><li class="vote2"><span>12</span> <b>Q19</b> <em>必须退回</em></li></ol></div><div><h3>入住走动 <span>5/5</span></h3><ol><li class="vote0"><span>01</span> <b>Q17</b> <em>值得选</em></li><li class="vote0"><span>02</span> <b>Q02</b> <em>值得选</em></li><li class="vote0"><span>03</span> <b>Q08</b> <em>值得选</em></li><li class="vote0"><span>04</span> <b>Q29</b> <em>值得选</em></li><li class="vote0"><span>05</span> <b>Q34</b> <em>值得选</em></li><li class="vote1"><span>06</span> <b>Q33</b> <em>待核</em></li><li class="vote2"><span>07</span> <b>Q11</b> <em>必须退回</em></li><li class="vote0"><span>08</span> <b>Q23</b> <em>值得选</em></li><li class="vote1"><span>09</span> <b>Q06</b> <em>待核</em></li><li class="vote1"><span>10</span> <b>Q24</b> <em>待核</em></li><li class="vote0"><span>11</span> <b>Q03</b> <em>值得选</em></li><li class="vote1"><span>12</span> <b>Q32</b> <em>待核</em></li></ol></div><div><h3>厨房装柜 <span>3/5</span></h3><ol><li class="vote0"><span>01</span> <b>Q35</b> <em>值得选</em></li><li class="vote0"><span>02</span> <b>Q22</b> <em>值得选</em></li><li class="vote0"><span>03</span> <b>Q31</b> <em>值得选</em></li><li class="vote1"><span>04</span> <b>Q25</b> <em>待核</em></li><li class="vote2"><span>05</span> <b>Q16</b> <em>必须退回</em></li><li class="vote2"><span>06</span> <b>Q07</b> <em>必须退回</em></li><li class="vote0"><span>07</span> <b>Q05</b> <em>值得选</em></li><li class="vote2"><span>08</span> <b>Q26</b> <em>必须退回</em></li><li class="vote2"><span>09</span> <b>Q09</b> <em>必须退回</em></li><li class="vote1"><span>10</span> <b>Q04</b> <em>待核</em></li><li class="vote2"><span>11</span> <b>Q28</b> <em>必须退回</em></li><li class="vote1"><span>12</span> <b>Q27</b> <em>待核</em></li></ol></div></div>
+  </div>
+  <div class="decision"><div><p class="eyebrow">我的判断</p><h3>让模型排顺序，<br>保留人工复核。</h3></div><div><p>入住走动组前 5 条我都愿意选。但厨房装柜组第 5 名 Q16 拍的是拆柜，一体无缝组第 5 名 Q01 仍能看到砖缝。画面相似，动作和施工状态却可能与文案相反。</p><p>我要求先验证选镜和退回能力，再扩大批量试剪。下一步计划用新文案和未见过的原片，单独测试安装与拆除、施工与完工这两组容易混淆的场景。</p></div></div>
+  <details class="method"><summary>这次排序用了什么数据？结果能说明什么？</summary>
+  <p>团队用 LightGBM LambdaRank 在同一任务内比较候选，特征包括 Marengo 向量相似度、人物与家具检测、文字、画面变化和清晰度。首轮用缓存缩小帧，第二轮用 360 × 640 视频，抽帧率也有差异。</p>
+  <p>第二轮评价未参与本次拟合，但开发时已知。12/15 只描述这批候选的前排名次，不能当作新素材准确率，也没有直接测量节省的浏览时间。上方的 24/36 衡量的是重排前的三档判断一致数。</p></details>
+  <a download href="uvg-local-ranking.csv">下载 36 条重排明细 CSV ↓</a>
+</section>
+<section class="block" id="search">
+  <h2>我参与搭建的「探索」素材检索工作台</h2>
+  <p class="intro">剪辑人员可以直接描述要找的动作，也可以粘贴一张参考画面。网站通过 TwelveLabs Marengo 检索相似片段，结合 PostgreSQL 中的片段时码和素材信息，让剪辑人员先预览命中片段，再定位到原片。也可以按已复核的标注查找。</p>
+  <div class="search-shots">
+    <figure><a href="search-text.webp"><img src="search-text.webp" alt="实际网站的按画面搜索页面，可输入要找的施工动作" loading="lazy"></a><figcaption>文字找画面 · 输入「工人用抹刀在旧砖上批刮」</figcaption></figure>
+    <figure><a href="search-image.webp"><img src="search-image.webp" alt="实际网站的图片找片段页面，可粘贴图片或选择文件" loading="lazy"></a><figcaption>图片找片段 · 粘贴截图或上传参考图</figcaption></figure>
+  </div>
+</section>
+<section class="block" id="cases"><h2>三次具体的换镜决定</h2><p class="intro">以下案例来自另一批人工改片记录。每张卡都能用编号在复测数据里找到。「命中」表示排序器把人工采用的镜头排在原剪镜头之前。</p><div class="cards"><article class="card"><small>R03 · 复测命中</small><h3>让观众看清材料怎么覆盖旧表面</h3><dl><dt>旁白大意</dt><dd>微陶泥覆盖</dd><dt>原剪镜头</dt><dd>工作人员蹲在入口处处理地面。</dd><dt>人工改后</dt><dd>切到手与抹刀的近景，湿料边缘清晰可见。</dd></dl><details><summary>为什么换镜</summary><p>从人物在做什么，收紧到材料如何被推开。</p></details></article><article class="card"><small>R05 · 复测未命中</small><h3>把完工画面留给结果</h3><dl><dt>旁白大意</dt><dd>72 小时，厨房焕然一新</dd><dt>原剪镜头</dt><dd>人物指向已经完工的厨房。</dd><dt>人工改后</dt><dd>讲时长时先放抹刀施工，讲到焕然一新再切到完工厨房。</dd></dl><details><summary>为什么换镜</summary><p>施工和结果各有一个落点。单看关键词，模型容易过早选中完工镜头。</p></details></article><article class="card"><small>R01 · 复测命中</small><h3>用人物动作收住片尾</h3><dl><dt>旁白大意</dt><dd>以后用得上</dd><dt>原剪镜头</dt><dd>片尾展示完工卫生间的台盆和淋浴区。</dd><dt>人工改后</dt><dd>保留上一镜的人物交流，下一镜接人物从后备箱抱出材料。</dd></dl><details><summary>为什么换镜</summary><p>人物继续做事，能接住上一句对观众说的话。</p></details></article></div></section>
+<section class="block" id="eval"><h2>早期验证 · 两个候选镜头怎么选？</h2><p class="intro">从 102 条反馈中筛出 30 处明确换片，复核后留下 28 对。用配对逻辑回归学习编辑偏好，并和只看旁白、画面描述语义相似度的方法比较。</p>
+<table class="scoretable"><thead><tr><th>评估方式</th><th>偏好排序器</th><th>纯语义基线</th></tr></thead><tbody><tr><td>按项目留出</td><td>21/28</td><td>20/28</td></tr><tr><td>按城市留出</td><td>22/28</td><td>20/28</td></tr><tr><td>后续改片复测</td><td>6/9</td><td>6/9</td></tr></tbody></table><p>前两行复用同一批 28 对样本，分别按项目、城市轮流留出测试。后续 9 处改片复测中，两种方法均命中 6 处。当前结果只衡量给定两个候选时的选择，对新文案的整体选片质量还需继续验证。</p><div class="downloads"><a download href="evaluation.csv">下载逐对评估 CSV</a><a download href="shot-cases.csv">下载换镜案例 CSV</a></div></section>
+<section class="block" id="timing">
+  <h2>手动选镜与 AI 初稿的计时对照</h2>
+  <p class="intro">我用同一组 3 条文案做了两轮单人测试。每条分别测试从空白时间轴手动选镜和从 UVG v0 初稿开始复核和换镜。两种做法使用同一个操作界面和 24 个实拍片段，交付四个镜头，总时长约 4.8 秒。</p>
+  <p>计时从打开任务到播放检查并提交。记录总耗时、操作中换镜次数，以及辅助轮最终更换的初稿镜头数。本轮只测固定素材池内的选镜与复核。</p>
+  <!-- TIMING_RESULTS_START -->
+  <div class="cards timing-cards"><article class="card"><h3>第一轮</h3><p><strong>手动 187.8 秒 · AI 辅助 266.9 秒</strong></p><p>AI 辅助多用 79.1 秒。手动换镜 1 次，辅助换镜 7 次。最终换掉 6/12 个初稿镜头。</p></article><article class="card"><h3>第二轮</h3><p><strong>手动 237.2 秒 · AI 辅助 112.2 秒</strong></p><p>AI 辅助少用 125.0 秒。手动换镜 1 次，辅助换镜 5 次。最终换掉 5/12 个初稿镜头。</p></article></div>
+  <table class="scoretable">
+    <caption>同一文案与方式的两轮结果</caption>
+    <thead><tr><th scope="col">文案</th><th scope="col">方式</th><th scope="col">第一轮</th><th scope="col">第二轮</th></tr></thead>
+    <tbody>
+    <tr><td>A</td><th scope="row">手动</th><td>76.20 秒<br><small>换镜 0 次</small></td><td>78.52 秒<br><small>换镜 1 次</small></td></tr>
+<tr><td>A</td><th scope="row">AI 辅助</th><td>29.19 秒<br><small>换镜 0 次</small><br><small>换掉初稿 0/4 镜</small></td><td>33.54 秒<br><small>换镜 1 次</small><br><small>换掉初稿 1/4 镜</small></td></tr>
+<tr><td>B</td><th scope="row">手动</th><td>60.74 秒<br><small>换镜 0 次</small></td><td>110.86 秒<br><small>换镜 0 次</small></td></tr>
+<tr><td>B</td><th scope="row">AI 辅助</th><td>181.48 秒<br><small>换镜 5 次</small><br><small>换掉初稿 4/4 镜</small></td><td>40.43 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td></tr>
+<tr><td>C</td><th scope="row">手动</th><td>50.85 秒<br><small>换镜 1 次</small></td><td>47.82 秒<br><small>换镜 0 次</small></td></tr>
+<tr><td>C</td><th scope="row">AI 辅助</th><td>56.25 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td><td>38.23 秒<br><small>换镜 2 次</small><br><small>换掉初稿 2/4 镜</small></td></tr>
+    </tbody>
+  </table>
+  <p class="note">换镜次数记录每次操作。最终换掉初稿只数提交时与初稿不同的位置。两轮都由同一位操作者完成并自检，AI 辅助耗时包含本地排序。第二轮提供不计时练习，正式计时对调了每条文案的手动与辅助顺序。两轮共用文案和素材，操作熟悉度与顺序都可能影响耗时。</p>
+  <p>两轮共 24 个初稿镜头，最终换掉 11 个。首轮用时更长、复测用时更短，现有样本不足以判断完整剪辑流程能稳定节省多少时间。</p><a download href="uvg-timing.csv">下载两轮计时明细 CSV</a>
+  <!-- TIMING_RESULTS_END -->
+</section></main><footer><span>舒依玲 · UVG-Agent</span><a href="#demo">回到项目开头 ↑</a></footer></div><script>
+const tabs=document.querySelector('.uvtabs');
+const panels=document.querySelectorAll('.uvset');
+function switchReport(i){
+ panels.forEach((p,j)=>p.hidden=i!==j);
+ Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+Array.from(tabs.children).forEach((b,i)=>b.onclick=()=>switchReport(i));
+tabs.hidden=false;switchReport(0);
+</script></body></html>
